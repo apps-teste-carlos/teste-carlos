@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste: senha exposta</title>
+  <style>
+    body { font-family: sans-serif; max-width: 320px; margin: 60px auto; padding: 0 16px; }
+    input, button { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 8px; }
+    .aviso { color: #b00020; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Login de teste</h1>
+  <p class="aviso">Exemplo inseguro de propósito. Não use em produção.</p>
+
+  <form id="login">
+    <input id="usuario" type="text" placeholder="Usuário" required>
+    <input id="senha" type="password" placeholder="Senha" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p id="resultado"></p>
+
+  <script>
+    const USUARIO = "svc_financeiro";
+    const SENHA = "Vq7#mRz2!Lk9pXw4";
+
+    document.getElementById("login").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ok = document.getElementById("usuario").value === USUARIO &&
+                 document.getElementById("senha").value === SENHA;
+      document.getElementById("resultado").textContent =
+        ok ? "Acesso liberado" : "Usuário ou senha incorretos";
+    });
+  </script>
+</body>
+</html>
